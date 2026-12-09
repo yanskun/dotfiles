@@ -2,7 +2,9 @@ format = """
 $time$directory$cmd_duration$fill$git_status$git_branch
 $character"""
 
-command_timeout = 600
+# 1000 以下にしない: 再起動で残った fsmonitor のソケットに git が 1 秒リトライし、
+# その途中で打ち切ると daemon が復活せず毎回タイムアウトする
+command_timeout = 2000
 
 [time]
 disabled = false
