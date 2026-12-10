@@ -287,12 +287,6 @@
     "eli5@claude-community": true
   },
   "extraKnownMarketplaces": {
-    "openai-codex": {
-      "source": {
-        "source": "github",
-        "repo": "openai/codex-plugin-cc"
-      }
-    },
     "ponytail": {
       "source": {
         "source": "github",
