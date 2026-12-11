@@ -179,6 +179,7 @@ function ghrl() {
 ### ghq
 function fzf-src () {
   local selected_dir=$(ghq list | fzf-tmux -p --height 40% --reverse --preview "bat --color=always --style=header,grid --line-range :80 $(ghq root)/{}/README.*")
+  zle reset-prompt
   if [ -n "$selected_dir" ]; then
     BUFFER="cd $(ghq root)/${selected_dir}"
     zle accept-line
@@ -190,6 +191,7 @@ bindkey '^]' fzf-src
 ### open github
 function fzf-open () {
   local selected_dir=$(ghq list | fzf-tmux -p --height 40% --reverse --preview "bat --color=always --style=header,grid --line-range :80 $(ghq root)/{}/README.*")
+  zle reset-prompt
   if [ -n "$selected_dir" ]; then
     BUFFER="open https://${selected_dir}"
     zle accept-line
@@ -201,6 +203,7 @@ bindkey '^o' fzf-open
 ## gcloud project swhich
 function gcloud_prj_switch () {
     local project="$(gcloud projects list | tail -n +2 | fzf-tmux -p --height 40% --reverse | awk '{print $1}')"
+    zle reset-prompt
     if [ -n "$project" ]; then
         BUFFER="gcloud config set project ${project}"
         zle accept-line
@@ -215,6 +218,7 @@ function gcloud_auth_switch () {
         gcloud auth list --format="value(account)" \
         | fzf-tmux -p --height 40% --reverse
     )"
+    zle reset-prompt
 
     if [ -n "$account" ]; then
         BUFFER="gcloud config set account ${account}"
@@ -239,6 +243,9 @@ function atuin-history-selection() {
         )
         rm -rf "$tmpdir"
     fi
+
+    zle reset-prompt
+    echo -n ${zle_bracketed_paste[1]} >/dev/tty
 
     if [[ -n $output ]]; then
         RBUFFER=""
