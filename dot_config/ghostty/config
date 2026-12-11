@@ -30,6 +30,7 @@ theme = original
 
 keybind = cmd+r=reload_config
 keybind = cmd+u=toggle_background_opacity
+keybind = ctrl+backspace=text:\x7f
 
 # keybind = global:ctrl+backquote=toggle_quick_terminal
 
