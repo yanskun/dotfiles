@@ -207,6 +207,9 @@
     "defaultMode": "auto"
   },
   "model": "opus",
+  "disabledMcpjsonServers": [
+    "gopls"
+  ],
   "hooks": {
     "SessionStart": [
       {
@@ -276,7 +279,6 @@
     "type": "command",
     "command": "bash ~/.claude/statusline-command.sh"
   },
-  "disabledMcpjsonServers": ["gopls"],
   "enabledPlugins": {
     "typescript-lsp@claude-plugins-official": true,
     "claude-md-management@claude-plugins-official": true,
